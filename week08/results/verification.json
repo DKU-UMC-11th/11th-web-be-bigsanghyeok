@@ -1,0 +1,11 @@
+{
+  "passed": true,
+  "http_cases": 30,
+  "mysql_version": "26.7.0",
+  "favorite_apis": 4,
+  "movie_record_api": true,
+  "member_isolation": true,
+  "duplicate_not_inserted": true,
+  "rating_only_supported": true,
+  "rollback_after_second_insert_failure": true
+}

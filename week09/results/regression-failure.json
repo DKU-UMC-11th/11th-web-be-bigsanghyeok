@@ -1,0 +1,15 @@
+{
+  "expected_failure": true,
+  "failures": [
+    {
+      "class": "com.umc.movie.controller.FavoriteApiTest",
+      "test": "이미 즐겨찾기한 영화를 다시 등록하면 409와 FAVORITE409_1을 응답한다",
+      "message": "java.lang.AssertionError: JSON path \"$.code\" expected:<FAVORITE409_1> but was:<COMMON4091>"
+    },
+    {
+      "class": "com.umc.movie.service.FavoriteServiceTest",
+      "test": "이미 즐겨찾기한 영화면 FAVORITE409_1 예외를 던지고 저장하지 않는다",
+      "message": "java.lang.AssertionError: \r\nExpecting actual throwable to be an instance of:\r\n  com.umc.movie.exception.ApiException\r\nbut was:\r\n  java.lang.NullPointerException: Cannot invoke \"com.umc.movie.entity.Favorite.getFavoriteId()\" because \"favorite\" is null\r\n\tat com.umc.movie.dto.FavoriteResponse.from(FavoriteResponse.java:14)\r\n\tat com.umc.movie.service.FavoriteService.create(FavoriteService.java:37)\r\n\tat com.umc.movie.service.FavoriteServiceTest.lambda$createFavoriteWhenDuplicated$0(FavoriteServiceTest.java:64)\r\n\t...(92 remaining lines not displayed - this can be changed with Assertions.setMaxStackTraceElementsDisplayed)"
+    }
+  ]
+}

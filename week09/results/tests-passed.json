@@ -1,0 +1,31 @@
+{
+  "tests": 11,
+  "failures": 0,
+  "errors": 0,
+  "suites": [
+    {
+      "name": "com.umc.movie.controller.FavoriteApiTest",
+      "tests": "5",
+      "failures": "0",
+      "errors": "0"
+    },
+    {
+      "name": "com.umc.movie.controller.RatingApiTest",
+      "tests": "2",
+      "failures": "0",
+      "errors": "0"
+    },
+    {
+      "name": "com.umc.movie.service.FavoriteServiceTest",
+      "tests": "2",
+      "failures": "0",
+      "errors": "0"
+    },
+    {
+      "name": "com.umc.movie.service.RatingServiceTest",
+      "tests": "2",
+      "failures": "0",
+      "errors": "0"
+    }
+  ]
+}

@@ -1,0 +1,1424 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "영화 평점 서비스 API",
+    "description": "UMC 11기 백엔드 워크북에서 만든 회원/평점/즐겨찾기 API 문서입니다.",
+    "version": "v1"
+  },
+  "servers": [
+    {
+      "url": "http://127.0.0.1:18089",
+      "description": "Generated server url"
+    }
+  ],
+  "paths": {
+    "/ratings": {
+      "post": {
+        "tags": [
+          "평점"
+        ],
+        "summary": "평점 등록",
+        "description": "JWT Bearer 토큰 필수. 검증된 토큰에서 요청자를 식별합니다.",
+        "operationId": "create",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateRatingRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "평점 등록 성공",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponseRatingResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "400: COMMON4001",
+            "content": {
+              "application/json": {
+                "example": {
+                  "isSuccess": false,
+                  "code": "COMMON4001",
+                  "message": "요청을 처리할 수 없습니다.",
+                  "result": null
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "401: AUTH401_2 / AUTH401_3 / AUTH401_4",
+            "content": {
+              "application/json": {
+                "example": {
+                  "isSuccess": false,
+                  "code": "AUTH401_2",
+                  "message": "요청을 처리할 수 없습니다.",
+                  "result": null
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "404: MEMBER404_1",
+            "content": {
+              "application/json": {
+                "example": {
+                  "isSuccess": false,
+                  "code": "MEMBER404_1",
+                  "message": "요청을 처리할 수 없습니다.",
+                  "result": null
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "409: RATING409_1",
+            "content": {
+              "application/json": {
+                "example": {
+                  "isSuccess": false,
+                  "code": "RATING409_1",
+                  "message": "요청을 처리할 수 없습니다.",
+                  "result": null
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/movie-records": {
+      "post": {
+        "tags": [
+          "영화 기록"
+        ],
+        "summary": "평점과 선택적 즐겨찾기 저장",
+        "description": "JWT Bearer 토큰 필수. 검증된 토큰에서 요청자를 식별합니다. addToFavorites=true이면 평점과 즐겨찾기를 하나의 트랜잭션으로 저장합니다.",
+        "operationId": "create_1",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateMovieRecordRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "평점과 선택적 즐겨찾기 저장 성공",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponseMovieRecordResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "400: COMMON4001",
+            "content": {
+              "application/json": {
+                "example": {
+                  "isSuccess": false,
+                  "code": "COMMON4001",
+                  "message": "요청을 처리할 수 없습니다.",
+                  "result": null
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "401: AUTH401_2 / AUTH401_3 / AUTH401_4",
+            "content": {
+              "application/json": {
+                "example": {
+                  "isSuccess": false,
+                  "code": "AUTH401_2",
+                  "message": "요청을 처리할 수 없습니다.",
+                  "result": null
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "404: MEMBER404_1",
+            "content": {
+              "application/json": {
+                "example": {
+                  "isSuccess": false,
+                  "code": "MEMBER404_1",
+                  "message": "요청을 처리할 수 없습니다.",
+                  "result": null
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "409: RATING409_1 / FAVORITE409_1",
+            "content": {
+              "application/json": {
+                "example": {
+                  "isSuccess": false,
+                  "code": "RATING409_1",
+                  "message": "요청을 처리할 수 없습니다.",
+                  "result": null
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/members": {
+      "post": {
+        "tags": [
+          "회원"
+        ],
+        "summary": "회원가입",
+        "description": "토큰 없이 호출하는 공개 API입니다.",
+        "operationId": "signUp",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SignUpRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "회원가입 성공",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponseMemberResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "400: COMMON4001",
+            "content": {
+              "application/json": {
+                "example": {
+                  "isSuccess": false,
+                  "code": "COMMON4001",
+                  "message": "요청을 처리할 수 없습니다.",
+                  "result": null
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "409: COMMON4091 / COMMON4092",
+            "content": {
+              "application/json": {
+                "example": {
+                  "isSuccess": false,
+                  "code": "COMMON4091",
+                  "message": "요청을 처리할 수 없습니다.",
+                  "result": null
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/favorites": {
+      "get": {
+        "tags": [
+          "즐겨찾기"
+        ],
+        "summary": "내 즐겨찾기 목록 조회",
+        "description": "JWT Bearer 토큰 필수. 검증된 토큰에서 요청자를 식별합니다.",
+        "operationId": "getMyFavorites",
+        "responses": {
+          "200": {
+            "description": "내 즐겨찾기 목록 조회 성공",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponseListFavoriteResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "401: AUTH401_2 / AUTH401_3 / AUTH401_4",
+            "content": {
+              "application/json": {
+                "example": {
+                  "isSuccess": false,
+                  "code": "AUTH401_2",
+                  "message": "요청을 처리할 수 없습니다.",
+                  "result": null
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      },
+      "post": {
+        "tags": [
+          "즐겨찾기"
+        ],
+        "summary": "즐겨찾기 등록",
+        "description": "JWT Bearer 토큰 필수. 검증된 토큰에서 요청자를 식별합니다.",
+        "operationId": "create_2",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateFavoriteRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "즐겨찾기 등록 성공",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponseFavoriteResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "400: COMMON4001",
+            "content": {
+              "application/json": {
+                "example": {
+                  "isSuccess": false,
+                  "code": "COMMON4001",
+                  "message": "요청을 처리할 수 없습니다.",
+                  "result": null
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "401: AUTH401_2 / AUTH401_3 / AUTH401_4",
+            "content": {
+              "application/json": {
+                "example": {
+                  "isSuccess": false,
+                  "code": "AUTH401_2",
+                  "message": "요청을 처리할 수 없습니다.",
+                  "result": null
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "404: MEMBER404_1",
+            "content": {
+              "application/json": {
+                "example": {
+                  "isSuccess": false,
+                  "code": "MEMBER404_1",
+                  "message": "요청을 처리할 수 없습니다.",
+                  "result": null
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "409: FAVORITE409_1",
+            "content": {
+              "application/json": {
+                "example": {
+                  "isSuccess": false,
+                  "code": "FAVORITE409_1",
+                  "message": "요청을 처리할 수 없습니다.",
+                  "result": null
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/auth/login": {
+      "post": {
+        "tags": [
+          "인증"
+        ],
+        "summary": "이메일 로그인",
+        "description": "토큰 없이 호출하는 공개 API입니다.",
+        "operationId": "login",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LoginRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "이메일 로그인 성공",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponseLoginResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "400: COMMON4001",
+            "content": {
+              "application/json": {
+                "example": {
+                  "isSuccess": false,
+                  "code": "COMMON4001",
+                  "message": "요청을 처리할 수 없습니다.",
+                  "result": null
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "401: AUTH401_1",
+            "content": {
+              "application/json": {
+                "example": {
+                  "isSuccess": false,
+                  "code": "AUTH401_1",
+                  "message": "요청을 처리할 수 없습니다.",
+                  "result": null
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/ratings/{ratingId}": {
+      "delete": {
+        "tags": [
+          "평점"
+        ],
+        "summary": "본인 평점 삭제",
+        "description": "JWT Bearer 토큰 필수. 검증된 토큰에서 요청자를 식별합니다. 삭제 성공은 200, result=null입니다.",
+        "operationId": "delete",
+        "parameters": [
+          {
+            "name": "ratingId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "본인 평점 삭제 성공",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponseVoid"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "401: AUTH401_2 / AUTH401_3 / AUTH401_4",
+            "content": {
+              "application/json": {
+                "example": {
+                  "isSuccess": false,
+                  "code": "AUTH401_2",
+                  "message": "요청을 처리할 수 없습니다.",
+                  "result": null
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "403: RATING403_1",
+            "content": {
+              "application/json": {
+                "example": {
+                  "isSuccess": false,
+                  "code": "RATING403_1",
+                  "message": "요청을 처리할 수 없습니다.",
+                  "result": null
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "404: RATING404_1",
+            "content": {
+              "application/json": {
+                "example": {
+                  "isSuccess": false,
+                  "code": "RATING404_1",
+                  "message": "요청을 처리할 수 없습니다.",
+                  "result": null
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      },
+      "patch": {
+        "tags": [
+          "평점"
+        ],
+        "summary": "본인 평점 수정",
+        "description": "JWT Bearer 토큰 필수. 검증된 토큰에서 요청자를 식별합니다.",
+        "operationId": "update",
+        "parameters": [
+          {
+            "name": "ratingId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateRatingRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "본인 평점 수정 성공",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponseRatingResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "400: COMMON4001",
+            "content": {
+              "application/json": {
+                "example": {
+                  "isSuccess": false,
+                  "code": "COMMON4001",
+                  "message": "요청을 처리할 수 없습니다.",
+                  "result": null
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "401: AUTH401_2 / AUTH401_3 / AUTH401_4",
+            "content": {
+              "application/json": {
+                "example": {
+                  "isSuccess": false,
+                  "code": "AUTH401_2",
+                  "message": "요청을 처리할 수 없습니다.",
+                  "result": null
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "403: RATING403_1",
+            "content": {
+              "application/json": {
+                "example": {
+                  "isSuccess": false,
+                  "code": "RATING403_1",
+                  "message": "요청을 처리할 수 없습니다.",
+                  "result": null
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "404: RATING404_1",
+            "content": {
+              "application/json": {
+                "example": {
+                  "isSuccess": false,
+                  "code": "RATING404_1",
+                  "message": "요청을 처리할 수 없습니다.",
+                  "result": null
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/members/me": {
+      "get": {
+        "tags": [
+          "회원"
+        ],
+        "summary": "내 정보 조회",
+        "description": "JWT Bearer 토큰 필수. 검증된 토큰에서 요청자를 식별합니다.",
+        "operationId": "getMyInfo",
+        "responses": {
+          "200": {
+            "description": "내 정보 조회 성공",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponseMemberInfoResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "401: AUTH401_2 / AUTH401_3 / AUTH401_4",
+            "content": {
+              "application/json": {
+                "example": {
+                  "isSuccess": false,
+                  "code": "AUTH401_2",
+                  "message": "요청을 처리할 수 없습니다.",
+                  "result": null
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "404: MEMBER404_1",
+            "content": {
+              "application/json": {
+                "example": {
+                  "isSuccess": false,
+                  "code": "MEMBER404_1",
+                  "message": "요청을 처리할 수 없습니다.",
+                  "result": null
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      },
+      "patch": {
+        "tags": [
+          "회원"
+        ],
+        "summary": "내 닉네임 수정",
+        "description": "JWT Bearer 토큰 필수. 검증된 토큰에서 요청자를 식별합니다.",
+        "operationId": "updateMyInfo",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MemberUpdateRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "내 닉네임 수정 성공",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponseMemberInfoResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "400: COMMON4001",
+            "content": {
+              "application/json": {
+                "example": {
+                  "isSuccess": false,
+                  "code": "COMMON4001",
+                  "message": "요청을 처리할 수 없습니다.",
+                  "result": null
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "401: AUTH401_2 / AUTH401_3 / AUTH401_4",
+            "content": {
+              "application/json": {
+                "example": {
+                  "isSuccess": false,
+                  "code": "AUTH401_2",
+                  "message": "요청을 처리할 수 없습니다.",
+                  "result": null
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "404: MEMBER404_1",
+            "content": {
+              "application/json": {
+                "example": {
+                  "isSuccess": false,
+                  "code": "MEMBER404_1",
+                  "message": "요청을 처리할 수 없습니다.",
+                  "result": null
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "409: MEMBER409_1",
+            "content": {
+              "application/json": {
+                "example": {
+                  "isSuccess": false,
+                  "code": "MEMBER409_1",
+                  "message": "요청을 처리할 수 없습니다.",
+                  "result": null
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/members/{memberId}/ratings": {
+      "get": {
+        "tags": [
+          "평점"
+        ],
+        "summary": "유저별 평점 목록 조회",
+        "description": "토큰 없이 호출하는 공개 API입니다.",
+        "operationId": "getMemberRatings",
+        "parameters": [
+          {
+            "name": "memberId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "유저별 평점 목록 조회 성공",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/RatingResponse"
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "404: MEMBER404_1",
+            "content": {
+              "application/json": {
+                "example": {
+                  "isSuccess": false,
+                  "code": "MEMBER404_1",
+                  "message": "요청을 처리할 수 없습니다.",
+                  "result": null
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/members/nickname/{nickname}": {
+      "get": {
+        "tags": [
+          "회원"
+        ],
+        "summary": "닉네임 중복 확인",
+        "description": "토큰 없이 호출하는 공개 API입니다.",
+        "operationId": "checkNickname",
+        "parameters": [
+          {
+            "name": "nickname",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "닉네임 중복 확인 성공",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/NicknameCheckResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/members/email/{email}": {
+      "get": {
+        "tags": [
+          "회원"
+        ],
+        "summary": "이메일 중복 확인",
+        "description": "토큰 없이 호출하는 공개 API입니다.",
+        "operationId": "checkEmail",
+        "parameters": [
+          {
+            "name": "email",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "이메일 중복 확인 성공",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/EmailCheckResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/favorites/{movieId}": {
+      "get": {
+        "tags": [
+          "즐겨찾기"
+        ],
+        "summary": "즐겨찾기 여부 조회",
+        "description": "JWT Bearer 토큰 필수. 검증된 토큰에서 요청자를 식별합니다. 즐겨찾기하지 않은 영화는 200과 isFavorite=false를 반환합니다.",
+        "operationId": "getStatus",
+        "parameters": [
+          {
+            "name": "movieId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "즐겨찾기 여부 조회 성공",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponseFavoriteStatusResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "401: AUTH401_2 / AUTH401_3 / AUTH401_4",
+            "content": {
+              "application/json": {
+                "example": {
+                  "isSuccess": false,
+                  "code": "AUTH401_2",
+                  "message": "요청을 처리할 수 없습니다.",
+                  "result": null
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      },
+      "delete": {
+        "tags": [
+          "즐겨찾기"
+        ],
+        "summary": "즐겨찾기 해제",
+        "description": "JWT Bearer 토큰 필수. 검증된 토큰에서 요청자를 식별합니다. 삭제 성공은 200, result=null입니다.",
+        "operationId": "delete_1",
+        "parameters": [
+          {
+            "name": "movieId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "즐겨찾기 해제 성공",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponseVoid"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "401: AUTH401_2 / AUTH401_3 / AUTH401_4",
+            "content": {
+              "application/json": {
+                "example": {
+                  "isSuccess": false,
+                  "code": "AUTH401_2",
+                  "message": "요청을 처리할 수 없습니다.",
+                  "result": null
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "404: FAVORITE404_1",
+            "content": {
+              "application/json": {
+                "example": {
+                  "isSuccess": false,
+                  "code": "FAVORITE404_1",
+                  "message": "요청을 처리할 수 없습니다.",
+                  "result": null
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "CreateRatingRequest": {
+        "type": "object",
+        "properties": {
+          "movieId": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "score": {
+            "type": "integer",
+            "format": "int32",
+            "maximum": 5,
+            "minimum": 1
+          },
+          "comment": {
+            "type": "string",
+            "maxLength": 500,
+            "minLength": 0
+          }
+        },
+        "required": [
+          "movieId",
+          "score"
+        ]
+      },
+      "ApiResponseRatingResponse": {
+        "type": "object",
+        "properties": {
+          "isSuccess": {
+            "type": "boolean"
+          },
+          "code": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          },
+          "result": {
+            "$ref": "#/components/schemas/RatingResponse"
+          }
+        }
+      },
+      "RatingResponse": {
+        "type": "object",
+        "properties": {
+          "ratingId": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "movieId": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "score": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "comment": {
+            "type": "string"
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      },
+      "CreateMovieRecordRequest": {
+        "type": "object",
+        "properties": {
+          "movieId": {
+            "type": "integer",
+            "format": "int64",
+            "description": "TMDB 영화 ID",
+            "example": 238
+          },
+          "score": {
+            "type": "integer",
+            "format": "int32",
+            "description": "별점 1~5 정수",
+            "example": 5,
+            "maximum": 5,
+            "minimum": 1
+          },
+          "comment": {
+            "type": "string",
+            "description": "후기",
+            "example": "좋은 영화",
+            "maxLength": 500,
+            "minLength": 0
+          },
+          "addToFavorites": {
+            "type": "boolean",
+            "description": "즐겨찾기도 함께 저장",
+            "example": true
+          }
+        },
+        "required": [
+          "addToFavorites",
+          "movieId",
+          "score"
+        ]
+      },
+      "ApiResponseMovieRecordResponse": {
+        "type": "object",
+        "properties": {
+          "isSuccess": {
+            "type": "boolean"
+          },
+          "code": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          },
+          "result": {
+            "$ref": "#/components/schemas/MovieRecordResponse"
+          }
+        }
+      },
+      "FavoriteResponse": {
+        "type": "object",
+        "properties": {
+          "favoriteId": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "movieId": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      },
+      "MovieRecordResponse": {
+        "type": "object",
+        "properties": {
+          "rating": {
+            "$ref": "#/components/schemas/RatingResponse"
+          },
+          "favorite": {
+            "$ref": "#/components/schemas/FavoriteResponse"
+          }
+        }
+      },
+      "SignUpRequest": {
+        "type": "object",
+        "properties": {
+          "email": {
+            "type": "string",
+            "description": "로그인 이메일",
+            "example": "challenger@umc.com",
+            "maxLength": 254,
+            "minLength": 0
+          },
+          "password": {
+            "type": "string",
+            "description": "대소문자·숫자·특수문자 포함 8자 이상",
+            "example": "Umc1234!",
+            "minLength": 1,
+            "pattern": "^(?=.*[a-z])(?=.*[A-Z])(?=.*\\d)(?=.*[!@#$%^&*]).{8,}$"
+          },
+          "nickname": {
+            "type": "string",
+            "description": "닉네임 2~12자",
+            "example": "영화조아",
+            "maxLength": 12,
+            "minLength": 2
+          }
+        },
+        "required": [
+          "email",
+          "nickname",
+          "password"
+        ]
+      },
+      "ApiResponseMemberResponse": {
+        "type": "object",
+        "properties": {
+          "isSuccess": {
+            "type": "boolean"
+          },
+          "code": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          },
+          "result": {
+            "$ref": "#/components/schemas/MemberResponse"
+          }
+        }
+      },
+      "MemberResponse": {
+        "type": "object",
+        "properties": {
+          "memberId": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "email": {
+            "type": "string"
+          },
+          "nickname": {
+            "type": "string"
+          }
+        }
+      },
+      "CreateFavoriteRequest": {
+        "type": "object",
+        "properties": {
+          "movieId": {
+            "type": "integer",
+            "format": "int64",
+            "description": "TMDB 영화 ID",
+            "example": 550
+          }
+        },
+        "required": [
+          "movieId"
+        ]
+      },
+      "ApiResponseFavoriteResponse": {
+        "type": "object",
+        "properties": {
+          "isSuccess": {
+            "type": "boolean"
+          },
+          "code": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          },
+          "result": {
+            "$ref": "#/components/schemas/FavoriteResponse"
+          }
+        }
+      },
+      "LoginRequest": {
+        "type": "object",
+        "properties": {
+          "email": {
+            "type": "string",
+            "description": "가입한 이메일",
+            "example": "challenger@umc.com",
+            "minLength": 1
+          },
+          "password": {
+            "type": "string",
+            "description": "가입 비밀번호",
+            "example": "Umc1234!",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "email",
+          "password"
+        ]
+      },
+      "ApiResponseLoginResponse": {
+        "type": "object",
+        "properties": {
+          "isSuccess": {
+            "type": "boolean"
+          },
+          "code": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          },
+          "result": {
+            "$ref": "#/components/schemas/LoginResponse"
+          }
+        }
+      },
+      "LoginResponse": {
+        "type": "object",
+        "properties": {
+          "nickname": {
+            "type": "string"
+          },
+          "accessToken": {
+            "type": "string"
+          }
+        }
+      },
+      "UpdateRatingRequest": {
+        "type": "object",
+        "properties": {
+          "score": {
+            "type": "integer",
+            "format": "int32",
+            "maximum": 5,
+            "minimum": 1
+          },
+          "comment": {
+            "type": "string",
+            "maxLength": 500,
+            "minLength": 0
+          }
+        },
+        "required": [
+          "score"
+        ]
+      },
+      "MemberUpdateRequest": {
+        "type": "object",
+        "properties": {
+          "nickname": {
+            "type": "string",
+            "description": "닉네임 2~12자",
+            "example": "영화팬구주",
+            "maxLength": 12,
+            "minLength": 2
+          }
+        },
+        "required": [
+          "nickname"
+        ]
+      },
+      "ApiResponseMemberInfoResponse": {
+        "type": "object",
+        "properties": {
+          "isSuccess": {
+            "type": "boolean"
+          },
+          "code": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          },
+          "result": {
+            "$ref": "#/components/schemas/MemberInfoResponse"
+          }
+        }
+      },
+      "MemberInfoResponse": {
+        "type": "object",
+        "properties": {
+          "email": {
+            "type": "string"
+          },
+          "nickname": {
+            "type": "string"
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      },
+      "NicknameCheckResponse": {
+        "type": "object",
+        "properties": {
+          "available": {
+            "type": "boolean"
+          }
+        }
+      },
+      "EmailCheckResponse": {
+        "type": "object",
+        "properties": {
+          "available": {
+            "type": "boolean"
+          }
+        }
+      },
+      "ApiResponseListFavoriteResponse": {
+        "type": "object",
+        "properties": {
+          "isSuccess": {
+            "type": "boolean"
+          },
+          "code": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          },
+          "result": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/FavoriteResponse"
+            }
+          }
+        }
+      },
+      "ApiResponseFavoriteStatusResponse": {
+        "type": "object",
+        "properties": {
+          "isSuccess": {
+            "type": "boolean"
+          },
+          "code": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          },
+          "result": {
+            "$ref": "#/components/schemas/FavoriteStatusResponse"
+          }
+        }
+      },
+      "FavoriteStatusResponse": {
+        "type": "object",
+        "properties": {
+          "isFavorite": {
+            "type": "boolean"
+          }
+        }
+      },
+      "ApiResponseVoid": {
+        "type": "object",
+        "properties": {
+          "isSuccess": {
+            "type": "boolean"
+          },
+          "code": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          },
+          "result": {}
+        }
+      }
+    },
+    "securitySchemes": {
+      "bearerAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "JWT"
+      }
+    }
+  }
+}

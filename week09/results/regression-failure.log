@@ -1,0 +1,37 @@
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/9.7.1/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+> Task :compileJava
+> Task :processResources UP-TO-DATE
+> Task :classes
+> Task :compileTestJava
+> Task :processTestResources UP-TO-DATE
+> Task :testClasses
+
+> Task :test
+
+FavoriteApiTest > 이미 즐겨찾기한 영화를 다시 등록하면 409와 FAVORITE409_1을 응답한다 FAILED
+    java.lang.AssertionError at FavoriteApiTest.java:90
+
+FavoriteServiceTest > 이미 즐겨찾기한 영화면 FAVORITE409_1 예외를 던지고 저장하지 않는다 FAILED
+    java.lang.AssertionError at FavoriteServiceTest.java:65
+
+2026-11-29T23:47:12.605+09:00  INFO 16956 --- [ionShutdownHook] j.LocalContainerEntityManagerFactoryBean : Closing JPA EntityManagerFactory for persistence unit 'default'
+2026-11-29T23:47:12.613+09:00  INFO 16956 --- [ionShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown initiated...
+2026-11-29T23:47:12.622+09:00  INFO 16956 --- [ionShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown completed.
+
+> Task :test FAILED
+5 actionable tasks: 3 executed, 2 up-to-date
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+
+7 tests completed, 2 failed
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':test'.
+> There were failing tests. See the report at: file:///C:/Users/LEE/Desktop/%EC%9D%B4%EC%83%81%ED%98%81/UMC%2011th/11th-web-be-bigsanghyeok/week09/build/reports/tests/test/index.html
+
+* Try:
+> Run with --scan to get full insights from a Build Scan (powered by Develocity).
+
+BUILD FAILED in 31s

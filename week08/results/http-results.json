@@ -1,0 +1,604 @@
+[
+  {
+    "name": "회원가입",
+    "method": "POST",
+    "url": "http://127.0.0.1:18088/members",
+    "request_body": {
+      "email": "a08@example.com",
+      "password": "Movie123!",
+      "nickname": "팔주차A"
+    },
+    "authenticated": false,
+    "status": 201,
+    "response": {
+      "isSuccess": true,
+      "code": "COMMON201",
+      "message": "회원가입에 성공했습니다.",
+      "result": {
+        "memberId": 3,
+        "email": "a08@example.com",
+        "nickname": "팔주차A"
+      }
+    },
+    "body_bytes": 159
+  },
+  {
+    "name": "회원가입",
+    "method": "POST",
+    "url": "http://127.0.0.1:18088/members",
+    "request_body": {
+      "email": "b08@example.com",
+      "password": "Movie123!",
+      "nickname": "팔주차B"
+    },
+    "authenticated": false,
+    "status": 201,
+    "response": {
+      "isSuccess": true,
+      "code": "COMMON201",
+      "message": "회원가입에 성공했습니다.",
+      "result": {
+        "memberId": 4,
+        "email": "b08@example.com",
+        "nickname": "팔주차B"
+      }
+    },
+    "body_bytes": 159
+  },
+  {
+    "name": "A 로그인",
+    "method": "POST",
+    "url": "http://127.0.0.1:18088/auth/login",
+    "request_body": {
+      "email": "a08@example.com",
+      "password": "Movie123!"
+    },
+    "authenticated": false,
+    "status": 200,
+    "response": {
+      "isSuccess": true,
+      "code": "COMMON200",
+      "message": "로그인에 성공했습니다.",
+      "result": {
+        "nickname": "팔주차A",
+        "accessToken": "eyJhbGciOiJIUzUxMiJ9.eyJzdWIiOiIzIiwiZW1haWwiOiJhMDhAZXhhbXBsZS5jb20iLCJpYXQiOjE3OTU5NjMwNTIsImV4cCI6MTc5NTk2NjY1Mn0.yHXu9YzoPNAWKDnCnG0y3yG58R0i7hGVClXtQ_uVRo5UgeBBV2qZhgLqJ6od0zztl3JiZa7NB2T7nvPNrC1E0g"
+      }
+    },
+    "body_bytes": 337
+  },
+  {
+    "name": "B 로그인",
+    "method": "POST",
+    "url": "http://127.0.0.1:18088/auth/login",
+    "request_body": {
+      "email": "b08@example.com",
+      "password": "Movie123!"
+    },
+    "authenticated": false,
+    "status": 200,
+    "response": {
+      "isSuccess": true,
+      "code": "COMMON200",
+      "message": "로그인에 성공했습니다.",
+      "result": {
+        "nickname": "팔주차B",
+        "accessToken": "eyJhbGciOiJIUzUxMiJ9.eyJzdWIiOiI0IiwiZW1haWwiOiJiMDhAZXhhbXBsZS5jb20iLCJpYXQiOjE3OTU5NjMwNTMsImV4cCI6MTc5NTk2NjY1M30.iJBzOjNIAOQCgXeJ8OXp1D3Jt1rVmFDxjtNw9zVaSajBJT1F8Hm2o5O6EPCgPHwbHRQP0di3mY7zDZeW_S2Mew"
+      }
+    },
+    "body_bytes": 337
+  },
+  {
+    "name": "빈 즐겨찾기 목록",
+    "method": "GET",
+    "url": "http://127.0.0.1:18088/favorites",
+    "request_body": null,
+    "authenticated": true,
+    "status": 200,
+    "response": {
+      "isSuccess": true,
+      "code": "COMMON200",
+      "message": "내 즐겨찾기 목록을 조회했습니다.",
+      "result": []
+    },
+    "body_bytes": 108
+  },
+  {
+    "name": "등록 전 여부",
+    "method": "GET",
+    "url": "http://127.0.0.1:18088/favorites/550",
+    "request_body": null,
+    "authenticated": true,
+    "status": 200,
+    "response": {
+      "isSuccess": true,
+      "code": "COMMON200",
+      "message": "즐겨찾기 여부를 조회했습니다.",
+      "result": {
+        "isFavorite": false
+      }
+    },
+    "body_bytes": 122
+  },
+  {
+    "name": "인증 없이 등록",
+    "method": "POST",
+    "url": "http://127.0.0.1:18088/favorites",
+    "request_body": {
+      "movieId": 550
+    },
+    "authenticated": false,
+    "status": 401,
+    "response": {
+      "isSuccess": false,
+      "code": "AUTH401_2",
+      "message": "로그인이 필요한 요청입니다.",
+      "result": null
+    },
+    "body_bytes": 104
+  },
+  {
+    "name": "즐겨찾기 등록",
+    "method": "POST",
+    "url": "http://127.0.0.1:18088/favorites",
+    "request_body": {
+      "movieId": 550
+    },
+    "authenticated": true,
+    "status": 201,
+    "response": {
+      "isSuccess": true,
+      "code": "COMMON201",
+      "message": "즐겨찾기를 등록했습니다.",
+      "result": {
+        "favoriteId": 1,
+        "movieId": 550,
+        "createdAt": "2026-11-29T23:37:33.297494"
+      }
+    },
+    "body_bytes": 166
+  },
+  {
+    "name": "중복 즐겨찾기",
+    "method": "POST",
+    "url": "http://127.0.0.1:18088/favorites",
+    "request_body": {
+      "movieId": 550
+    },
+    "authenticated": true,
+    "status": 409,
+    "response": {
+      "isSuccess": false,
+      "code": "FAVORITE409_1",
+      "message": "이미 이 영화를 즐겨찾기하셨습니다.",
+      "result": null
+    },
+    "body_bytes": 118
+  },
+  {
+    "name": "등록 후 여부",
+    "method": "GET",
+    "url": "http://127.0.0.1:18088/favorites/550",
+    "request_body": null,
+    "authenticated": true,
+    "status": 200,
+    "response": {
+      "isSuccess": true,
+      "code": "COMMON200",
+      "message": "즐겨찾기 여부를 조회했습니다.",
+      "result": {
+        "isFavorite": true
+      }
+    },
+    "body_bytes": 121
+  },
+  {
+    "name": "내 목록",
+    "method": "GET",
+    "url": "http://127.0.0.1:18088/favorites",
+    "request_body": null,
+    "authenticated": true,
+    "status": 200,
+    "response": {
+      "isSuccess": true,
+      "code": "COMMON200",
+      "message": "내 즐겨찾기 목록을 조회했습니다.",
+      "result": [
+        {
+          "favoriteId": 1,
+          "movieId": 550,
+          "createdAt": "2026-11-29T23:37:33"
+        }
+      ]
+    },
+    "body_bytes": 172
+  },
+  {
+    "name": "B 목록 분리",
+    "method": "GET",
+    "url": "http://127.0.0.1:18088/favorites",
+    "request_body": null,
+    "authenticated": true,
+    "status": 200,
+    "response": {
+      "isSuccess": true,
+      "code": "COMMON200",
+      "message": "내 즐겨찾기 목록을 조회했습니다.",
+      "result": []
+    },
+    "body_bytes": 108
+  },
+  {
+    "name": "B 여부 분리",
+    "method": "GET",
+    "url": "http://127.0.0.1:18088/favorites/550",
+    "request_body": null,
+    "authenticated": true,
+    "status": 200,
+    "response": {
+      "isSuccess": true,
+      "code": "COMMON200",
+      "message": "즐겨찾기 여부를 조회했습니다.",
+      "result": {
+        "isFavorite": false
+      }
+    },
+    "body_bytes": 122
+  },
+  {
+    "name": "B가 A 즐겨찾기 해제 불가",
+    "method": "DELETE",
+    "url": "http://127.0.0.1:18088/favorites/550",
+    "request_body": null,
+    "authenticated": true,
+    "status": 404,
+    "response": {
+      "isSuccess": false,
+      "code": "FAVORITE404_1",
+      "message": "즐겨찾기한 영화를 찾을 수 없습니다.",
+      "result": null
+    },
+    "body_bytes": 119
+  },
+  {
+    "name": "두 번째 영화 등록",
+    "method": "POST",
+    "url": "http://127.0.0.1:18088/favorites",
+    "request_body": {
+      "movieId": 155
+    },
+    "authenticated": true,
+    "status": 201,
+    "response": {
+      "isSuccess": true,
+      "code": "COMMON201",
+      "message": "즐겨찾기를 등록했습니다.",
+      "result": {
+        "favoriteId": 2,
+        "movieId": 155,
+        "createdAt": "2026-11-29T23:37:33.665468"
+      }
+    },
+    "body_bytes": 166
+  },
+  {
+    "name": "최신 등록 순서",
+    "method": "GET",
+    "url": "http://127.0.0.1:18088/favorites",
+    "request_body": null,
+    "authenticated": true,
+    "status": 200,
+    "response": {
+      "isSuccess": true,
+      "code": "COMMON200",
+      "message": "내 즐겨찾기 목록을 조회했습니다.",
+      "result": [
+        {
+          "favoriteId": 2,
+          "movieId": 155,
+          "createdAt": "2026-11-29T23:37:34"
+        },
+        {
+          "favoriteId": 1,
+          "movieId": 550,
+          "createdAt": "2026-11-29T23:37:33"
+        }
+      ]
+    },
+    "body_bytes": 237
+  },
+  {
+    "name": "즐겨찾기 해제",
+    "method": "DELETE",
+    "url": "http://127.0.0.1:18088/favorites/550",
+    "request_body": null,
+    "authenticated": true,
+    "status": 200,
+    "response": {
+      "isSuccess": true,
+      "code": "COMMON200",
+      "message": "즐겨찾기를 해제했습니다.",
+      "result": null
+    },
+    "body_bytes": 99
+  },
+  {
+    "name": "해제 후 여부",
+    "method": "GET",
+    "url": "http://127.0.0.1:18088/favorites/550",
+    "request_body": null,
+    "authenticated": true,
+    "status": 200,
+    "response": {
+      "isSuccess": true,
+      "code": "COMMON200",
+      "message": "즐겨찾기 여부를 조회했습니다.",
+      "result": {
+        "isFavorite": false
+      }
+    },
+    "body_bytes": 122
+  },
+  {
+    "name": "없는 즐겨찾기 해제",
+    "method": "DELETE",
+    "url": "http://127.0.0.1:18088/favorites/550",
+    "request_body": null,
+    "authenticated": true,
+    "status": 404,
+    "response": {
+      "isSuccess": false,
+      "code": "FAVORITE404_1",
+      "message": "즐겨찾기한 영화를 찾을 수 없습니다.",
+      "result": null
+    },
+    "body_bytes": 119
+  },
+  {
+    "name": "영화 ID 0 거절",
+    "method": "POST",
+    "url": "http://127.0.0.1:18088/favorites",
+    "request_body": {
+      "movieId": 0
+    },
+    "authenticated": true,
+    "status": 400,
+    "response": {
+      "isSuccess": false,
+      "code": "COMMON4001",
+      "message": "영화 ID는 양수여야 합니다.",
+      "result": null
+    },
+    "body_bytes": 102
+  },
+  {
+    "name": "영화 ID 누락 거절",
+    "method": "POST",
+    "url": "http://127.0.0.1:18088/favorites",
+    "request_body": {},
+    "authenticated": true,
+    "status": 400,
+    "response": {
+      "isSuccess": false,
+      "code": "COMMON4001",
+      "message": "영화 ID는 필수입니다.",
+      "result": null
+    },
+    "body_bytes": 95
+  },
+  {
+    "name": "영화 기록 동시 저장",
+    "method": "POST",
+    "url": "http://127.0.0.1:18088/movie-records",
+    "request_body": {
+      "movieId": 238,
+      "score": 5,
+      "comment": "평점과 즐겨찾기 함께 저장",
+      "addToFavorites": true
+    },
+    "authenticated": true,
+    "status": 201,
+    "response": {
+      "isSuccess": true,
+      "code": "COMMON201",
+      "message": "영화 기록을 저장했습니다.",
+      "result": {
+        "rating": {
+          "ratingId": 4,
+          "movieId": 238,
+          "score": 5,
+          "comment": "평점과 즐겨찾기 함께 저장",
+          "createdAt": "2026-11-29T23:37:34.482167",
+          "updatedAt": "2026-11-29T23:37:34.482167"
+        },
+        "favorite": {
+          "favoriteId": 3,
+          "movieId": 238,
+          "createdAt": "2026-11-29T23:37:34.482167"
+        }
+      }
+    },
+    "body_bytes": 359
+  },
+  {
+    "name": "영화 기록 중복",
+    "method": "POST",
+    "url": "http://127.0.0.1:18088/movie-records",
+    "request_body": {
+      "movieId": 238,
+      "score": 5,
+      "comment": "평점과 즐겨찾기 함께 저장",
+      "addToFavorites": true
+    },
+    "authenticated": true,
+    "status": 409,
+    "response": {
+      "isSuccess": false,
+      "code": "RATING409_1",
+      "message": "이미 이 영화에 평점을 남기셨습니다.",
+      "result": null
+    },
+    "body_bytes": 117
+  },
+  {
+    "name": "평점만 저장",
+    "method": "POST",
+    "url": "http://127.0.0.1:18088/movie-records",
+    "request_body": {
+      "movieId": 239,
+      "score": 5,
+      "comment": "평점과 즐겨찾기 함께 저장",
+      "addToFavorites": false
+    },
+    "authenticated": true,
+    "status": 201,
+    "response": {
+      "isSuccess": true,
+      "code": "COMMON201",
+      "message": "영화 기록을 저장했습니다.",
+      "result": {
+        "rating": {
+          "ratingId": 5,
+          "movieId": 239,
+          "score": 5,
+          "comment": "평점과 즐겨찾기 함께 저장",
+          "createdAt": "2026-11-29T23:37:34.832606",
+          "updatedAt": "2026-11-29T23:37:34.832606"
+        },
+        "favorite": null
+      }
+    },
+    "body_bytes": 292
+  },
+  {
+    "name": "기존 즐겨찾기 충돌",
+    "method": "POST",
+    "url": "http://127.0.0.1:18088/movie-records",
+    "request_body": {
+      "movieId": 155,
+      "score": 5,
+      "comment": "평점과 즐겨찾기 함께 저장",
+      "addToFavorites": true
+    },
+    "authenticated": true,
+    "status": 409,
+    "response": {
+      "isSuccess": false,
+      "code": "FAVORITE409_1",
+      "message": "이미 이 영화를 즐겨찾기하셨습니다.",
+      "result": null
+    },
+    "body_bytes": 118
+  },
+  {
+    "name": "영화 기록 인증 필수",
+    "method": "POST",
+    "url": "http://127.0.0.1:18088/movie-records",
+    "request_body": {
+      "movieId": 238,
+      "score": 5,
+      "comment": "평점과 즐겨찾기 함께 저장",
+      "addToFavorites": true
+    },
+    "authenticated": false,
+    "status": 401,
+    "response": {
+      "isSuccess": false,
+      "code": "AUTH401_2",
+      "message": "로그인이 필요한 요청입니다.",
+      "result": null
+    },
+    "body_bytes": 104
+  },
+  {
+    "name": "즐겨찾기 선택 누락",
+    "method": "POST",
+    "url": "http://127.0.0.1:18088/movie-records",
+    "request_body": {
+      "movieId": 240,
+      "score": 5
+    },
+    "authenticated": true,
+    "status": 400,
+    "response": {
+      "isSuccess": false,
+      "code": "COMMON4001",
+      "message": "즐겨찾기 추가 여부는 필수입니다.",
+      "result": null
+    },
+    "body_bytes": 112
+  },
+  {
+    "name": "잘못된 별점",
+    "method": "POST",
+    "url": "http://127.0.0.1:18088/movie-records",
+    "request_body": {
+      "movieId": 240,
+      "score": 6,
+      "comment": "평점과 즐겨찾기 함께 저장",
+      "addToFavorites": true
+    },
+    "authenticated": true,
+    "status": 400,
+    "response": {
+      "isSuccess": false,
+      "code": "COMMON4001",
+      "message": "별점은 5점 이하여야 합니다.",
+      "result": null
+    },
+    "body_bytes": 104
+  },
+  {
+    "name": "두 번째 저장 실패 시 전체 롤백",
+    "method": "POST",
+    "url": "http://127.0.0.1:18088/movie-records",
+    "request_body": {
+      "movieId": 240,
+      "score": 5,
+      "comment": "평점과 즐겨찾기 함께 저장",
+      "addToFavorites": true
+    },
+    "authenticated": true,
+    "status": 409,
+    "response": {
+      "isSuccess": false,
+      "code": "COMMON4091",
+      "message": "이미 존재하는 데이터입니다.",
+      "result": null
+    },
+    "body_bytes": 105
+  },
+  {
+    "name": "롤백 후 정상 재시도",
+    "method": "POST",
+    "url": "http://127.0.0.1:18088/movie-records",
+    "request_body": {
+      "movieId": 240,
+      "score": 5,
+      "comment": "평점과 즐겨찾기 함께 저장",
+      "addToFavorites": true
+    },
+    "authenticated": true,
+    "status": 201,
+    "response": {
+      "isSuccess": true,
+      "code": "COMMON201",
+      "message": "영화 기록을 저장했습니다.",
+      "result": {
+        "rating": {
+          "ratingId": 7,
+          "movieId": 240,
+          "score": 5,
+          "comment": "평점과 즐겨찾기 함께 저장",
+          "createdAt": "2026-11-29T23:37:35.707514",
+          "updatedAt": "2026-11-29T23:37:35.707514"
+        },
+        "favorite": {
+          "favoriteId": 4,
+          "movieId": 240,
+          "createdAt": "2026-11-29T23:37:35.707514"
+        }
+      }
+    },
+    "body_bytes": 359
+  }
+]
